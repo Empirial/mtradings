@@ -1,12 +1,21 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { BottomNavigation } from "@/components/BottomNavigation";
+import { HomeTab } from "@/components/HomeTab";
+import { AccountTab } from "@/components/AccountTab";
+import { HelpTab } from "@/components/HelpTab";
+
+type Tab = "home" | "account" | "help";
 
 const Index = () => {
+  const [activeTab, setActiveTab] = useState<Tab>("home");
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {activeTab === "home" && <HomeTab />}
+      {activeTab === "account" && <AccountTab />}
+      {activeTab === "help" && <HelpTab />}
+
+      <BottomNavigation activeTab={activeTab} onTabChange={setActiveTab} />
     </div>
   );
 };
