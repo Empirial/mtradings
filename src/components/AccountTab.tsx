@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import { Eye, EyeOff } from "lucide-react";
 
 type AccountType = "MT5" | "MT4";
 
@@ -14,6 +16,7 @@ interface AccountFormData {
 
 export const AccountTab = () => {
   const [accountType, setAccountType] = useState<AccountType>("MT5");
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState<AccountFormData>({
     login: "",
     password: "",
@@ -26,7 +29,13 @@ export const AccountTab = () => {
   };
 
   return (
-    <div className="min-h-screen pb-24">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3 }}
+      className="min-h-screen pb-24"
+    >
       {/* Account type tabs */}
       <div className="flex gap-4 p-6">
         {(["MT5", "MT4"] as const).map((type) => (
@@ -78,16 +87,25 @@ export const AccountTab = () => {
             >
               Password
             </Label>
-            <Input
-              id="password"
-              type="password"
-              value={formData.password}
-              onChange={(e) =>
-                setFormData({ ...formData, password: e.target.value })
-              }
-              placeholder="Enter your password"
-              className="h-14 rounded-xl border-2 border-border bg-white text-light-card-foreground placeholder:text-muted-foreground focus:border-foreground"
-            />
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
+                placeholder="Enter your password"
+                className="h-14 rounded-xl border-2 border-border bg-white text-light-card-foreground placeholder:text-muted-foreground focus:border-primary pr-12"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
 
           <div className="space-y-2">
@@ -111,12 +129,19 @@ export const AccountTab = () => {
 
           <Button
             type="submit"
-            className="w-full h-14 rounded-xl bg-muted text-muted-foreground hover:bg-secondary font-semibold text-base"
+            className="w-full h-14 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg shadow-[0_0_20px_rgba(59,130,246,0.2)]"
           >
             Save {accountType} details
           </Button>
+
+          <div className="pt-4 text-center">
+            <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary/60" />
+              Account Name/details sent to the mentor
+            </p>
+          </div>
         </form>
       </div>
-    </div>
+    </motion.div>
   );
 };

@@ -8,63 +8,75 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark trading theme */
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    /* Pure OLED Black & White Foundation */
+    --background: 0 0% 0%;
+    /* #000000 */
+    --foreground: 0 0% 100%;
+    /* #FFFFFF */
 
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
+    /* Glass Panels */
+    --card: 0 0% 2%;
+    /* Barely there black for cards */
+    --card-foreground: 0 0% 100%;
 
-    --card-elevated: 0 0% 12%;
-    --card-elevated-foreground: 0 0% 98%;
+    --card-elevated: 0 0% 4%;
+    --card-elevated-foreground: 0 0% 100%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 2%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%;
+    /* Electric Blue as Primary */
+    --primary: 221 100% 55%;
+    /* #1A73E8 or similar vibrant blue */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 14%;
-    --secondary-foreground: 0 0% 98%;
+    /* Muted colors for secondary text, but keep it monochrome (white/grey) */
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 70%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 221 100% 55%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Trading colors */
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 98%;
-    
-    --danger: 0 84% 60%;
-    --danger-foreground: 0 0% 98%;
+    /* Crimson Red for Danger AND negative status */
+    --danger: 348 100% 54%;
+    --danger-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 348 100% 54%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 40%;
+    /* Trading & Status colors - ONLY Blue (Success) and Red (Danger/Offline) */
+    --success: 221 100% 55%;
+    /* Blue */
+    --success-foreground: 0 0% 100%;
 
-    --radius: 1rem;
+    --border: 0 0% 15%;
+    --input: 0 0% 8%;
+    --ring: 221 100% 55%;
 
-    /* Status bar */
-    --status-online: 142 76% 36%;
-    --status-offline: 0 84% 60%;
+    --radius: 1.5rem;
+    /* Smoother, more apple-like rounded corners */
 
-    /* Light card for contrast sections */
-    --light-card: 0 0% 95%;
-    --light-card-foreground: 0 0% 10%;
+    /* Status Indicator */
+    --status-online: 221 100% 55%;
+    /* Blue */
+    --status-offline: 348 100% 54%;
+    /* Red */
 
-    --sidebar-background: 0 0% 6%;
-    --sidebar-foreground: 0 0% 80%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 0 0% 40%;
+    /* Map 'light-card' to a glassmorphic dark panel to fix components using it */
+    --light-card: 0 0% 4%;
+    --light-card-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 221 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 221 100% 55%;
   }
 }
 

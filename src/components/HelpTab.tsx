@@ -8,6 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Video } from "lucide-react";
+import { motion } from "framer-motion";
 
 const faqs = [
   {
@@ -41,7 +42,13 @@ export const HelpTab = () => {
   };
 
   return (
-    <div className="min-h-screen pb-24">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.3 }}
+      className="min-h-screen pb-24"
+    >
       {/* Header */}
       <div className="bg-background px-6 py-8 text-center">
         <h1 className="text-3xl font-bold text-foreground">Help</h1>
@@ -59,7 +66,7 @@ export const HelpTab = () => {
         />
         <Button
           onClick={handleVerify}
-          className="w-full h-14 mt-4 rounded-xl bg-muted text-muted-foreground hover:bg-secondary font-semibold"
+          className="w-full h-14 mt-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
         >
           Verify
         </Button>
@@ -85,10 +92,28 @@ export const HelpTab = () => {
         </Accordion>
       </div>
 
+      {/* Submit yours section */}
+      <div className="mx-4 mt-8 bg-light-card rounded-3xl p-6">
+        <h3 className="text-xl font-bold text-light-card-foreground mb-4">Submit yours</h3>
+        <div className="space-y-4">
+          <Input
+            type="text"
+            placeholder="Do you have a different question?"
+            className="h-14 rounded-xl border-2 border-border bg-white text-light-card-foreground placeholder:text-muted-foreground focus:border-foreground"
+          />
+          <Button
+            className="w-full h-14 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold"
+            onClick={() => console.log("Submitting question")}
+          >
+            Submit
+          </Button>
+        </div>
+      </div>
+
       {/* Video button */}
       <button className="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-light-card shadow-lg flex items-center justify-center hover:shadow-xl transition-shadow">
         <Video className="w-6 h-6 text-muted-foreground" />
       </button>
-    </div>
+    </motion.div>
   );
 };

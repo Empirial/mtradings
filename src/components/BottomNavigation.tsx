@@ -1,32 +1,39 @@
-import { Home, User, HelpCircle } from "lucide-react";
+import { Home, User, HelpCircle, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface NavItemProps {
+interface BottomNavigationProps {
+  activeTab: string;
+  onTabChange: (tab: any) => void;
+}
+
+const NavItem = ({
+  icon,
+  label,
+  active,
+  onClick,
+}: {
   icon: React.ReactNode;
   label: string;
-  active?: boolean;
-  onClick?: () => void;
-}
-
-const NavItem = ({ icon, label, active, onClick }: NavItemProps) => (
-  <button
-    onClick={onClick}
-    className={cn(
-      "flex flex-col items-center justify-center gap-1 p-3 transition-all duration-200",
-      active
-        ? "bg-muted rounded-full"
-        : "text-muted-foreground hover:text-foreground"
-    )}
-  >
-    {icon}
-    <span className="text-xs sr-only">{label}</span>
-  </button>
-);
-
-interface BottomNavigationProps {
-  activeTab: "home" | "account" | "help";
-  onTabChange: (tab: "home" | "account" | "help") => void;
-}
+  active: boolean;
+  onClick: () => void;
+}) => {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex flex-col items-center justify-center w-16 h-16 rounded-2xl transition-all duration-300 ${active
+          ? "bg-foreground text-background shadow-lg scale-110 -translate-y-2"
+          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+        }`}
+    >
+      <div className={`${active ? "scale-110" : ""} transition-transform`}>
+        {icon}
+      </div>
+      <span className={`text-[10px] mt-1 font-medium ${active ? "opacity-100" : "opacity-0 h-0"}`}>
+        {label}
+      </span>
+    </button>
+  );
+};
 
 export const BottomNavigation = ({ activeTab, onTabChange }: BottomNavigationProps) => {
   return (
@@ -49,6 +56,12 @@ export const BottomNavigation = ({ activeTab, onTabChange }: BottomNavigationPro
           label="Help"
           active={activeTab === "help"}
           onClick={() => onTabChange("help")}
+        />
+        <NavItem
+          icon={<Lock className="w-5 h-5" />}
+          label="Mentor"
+          active={activeTab === "mentor"}
+          onClick={() => onTabChange("mentor")}
         />
       </div>
     </nav>
